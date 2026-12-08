@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Subspace-Projected Schrodinger-van Trees Lower Bounds for Singular Statistical Models: Virial Equipartition, Half-Line Shifts, and Finite-Box Boundary Pressure},
+  pdfauthor={Josh Roberts}
+}
+\usepackage[expansion=false]{microtype}
+\usepackage{enumitem}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\grad}{\nabla}
+
+\title{\textbf{Subspace-Projected Schr\"odinger--van Trees Lower Bounds}\\
+\large\textbf{for Singular Statistical Models: Virial Equipartition,}\\
+\large\textbf{Half-Line Shifts, and Finite-Box Boundary Pressure}}
+\author{Josh Roberts}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Building on Tsang's Schr\"odinger-operator formulation of the Bayesian Cram\'er--Rao (van~Trees) inequality~\cite{tsang2020physics}, we study non-asymptotic minimax lower bounds for parametric models with vanishing Fisher information $I_n(\theta) = n c \|\theta\|^{2p}$ ($p > 0$). First, we prove a subspace-projected Schr\"odinger--van~Trees bound for any $k$-dimensional singular subspace $S \subseteq \R^d$ with orthonormal basis $U$:
+\[
+  \inf_T \sup_{\theta \in \Omega} \E_\theta\bigl[\|P_S(T(Y) - \theta)\|_2^2\bigr] \;\ge\; \frac{k^2}{E_0(H_S)}, \qquad H_S := -4\Delta_S + \tr(U^T I(\theta) U),
+\]
+eliminating regular-coordinate trace contamination in anisotropic models. Second, for identifiable $d$-dimensional isotropic $p$-th order singular models on $\R^d$, dilation scaling and the classical quantum virial theorem yield (i) dimension-independent virial equipartition $\tr I(\pi_n^*) / \E_{\pi_n^*}[\tr I_n(\theta)] = p$ for the van~Trees-optimal prior $\pi_n^* = \phi_0^2$, and (ii) explicit finite-$n$ lower bounds $d^2 (nc)^{-1/(p+1)} / E_0(-4\Delta_u + \|u\|^{2p})$, with closed forms at $p = 1/2$ (Airy zeros) and $p = 1$ ($E_0 = 2d$) and a matching plug-in $O(n^{-1/(p+1)})$ upper bound for the Gaussian shift-power family. Third, on bounded intervals $[-L, L]$ we derive the exact finite-box boundary-pressure identity $T - p V = 4 L (\phi_0'(L))^2 > 0$, and on the half-line $(0, \infty)$ we characterize the odd first-excited-state Dirichlet shift ($3\times$ weaker van~Trees constant at $p=1$; $3.583\times$ at $p=2$). Deterministic quadrature confirms the exact $n$-invariant Bayes-to-van-Trees ratios $1.2511$, $1.3270$, and $1.3332$ for $p \in \{1,2,3\}$ alongside five boundary obstructions.
+
+\medskip
+\noindent\textbf{MSC 2020:} 62C20, 62B10, 35P15.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Regular parametric models enjoy positive-definite Fisher information $I_n(\theta) \asymp n I_1(\theta) \succ 0$ and the canonical $O(n^{-1})$ minimax mean-squared error rate. In singular statistical models---including overparameterized neural networks, Gaussian mixtures, reduced-rank regressions, and power-law signal models---the Fisher information degenerates along a singular locus, degrading convergence rates to $n^{-1/(p+1)}$~\cite{rotnitzky2000likelihood,watanabe2009algebraic}.
+
+A classical non-asymptotic tool for minimax lower bounds is the van~Trees (Bayesian Cram\'er--Rao) inequality~\cite{vantrees1968detection,gill1995applications}:
+\begin{equation}
+\label{eq:vt-classic}
+  \inf_T \sup_{\theta \in \Omega} \E_\theta[\|T - \theta\|_2^2] \;\ge\; \frac{d^2}{\E_\pi[\tr I(\theta)] + \tr I(\pi)},
+\end{equation}
+where $I(\pi) = \int_\Omega \frac{\grad\pi (\grad\pi)^T}{\pi}\,d\theta$ is the Fisher information of a smooth boundary-vanishing prior $\pi$ on $\Omega \subseteq \R^d$. Stam~\cite{stam1959some}, Huber~\cite{huber1974fisher,huber1981robust}, and Gill \& Levit~\cite{gill1995applications} exploited the square-root substitution $\pi = \phi^2$ ($\tr I(\pi) = 4\int \|\grad\phi\|^2$) for constant Fisher information on $[-a, a]$, yielding the free Dirichlet ground state $\phi_0(\theta) = a^{-1/2}\cos(\pi\theta/(2a))$. Frieden and Reginatto~\cite{frieden1998physics,reginatto1998derivation} derived stationary Schr\"odinger equations from minimum-Fisher variational principles, and Tsang~\cite{tsang2020physics} directly formulated the optimization of the van~Trees / Gill--Levit bound over $\pi = \phi^2$ for general non-constant Fisher landscapes as a Schr\"odinger ground-state eigenvalue problem with potential $\tr I(\theta)$.
+
+Building directly on Tsang's Schr\"odinger--van~Trees formulation~\cite{tsang2020physics} and classical quantum virial and Hadamard/Hellmann--Feynman scaling identities~\cite{fock1930bemerkung}, our contribution is threefold:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item \textbf{Singular-subspace projection} (Theorem~\ref{thm:subspace-vt}), slicing onto a $k$-dimensional singular subspace $S$ to eliminate the $O(n^{2/3})$ degradation caused by regular coordinates in naive full-space trace bounds;
+  \item \textbf{Explicit finite-$n$ singular constants and virial equipartition} (Theorem~\ref{thm:virial-minimax}) for isotropic power-law singularities $\tr I_n(\theta) = nc\|\theta\|_2^{2p}$ in any dimension $d \ge 1$, complemented by a matching plug-in rate upper bound (Proposition~\ref{prop:plugin-upper}) confirming the exact minimax rate $\Theta(n^{-1/(p+1)})$ and deterministic scale-invariant Bayes-risk quadrature;
+  \item \textbf{Domain-boundary spectroscopy} (Theorem~\ref{thm:boundary-pressure}), quantifying finite-box Dirichlet boundary pressure $T - pV = 4L(\phi_0'(L))^2 > 0$ and the half-line Dirichlet shift to the odd first-excited state ($3\times$--$3.88\times$ weakening of the van~Trees lower-bound constant), together with five verified boundary obstructions.
+\end{enumerate}
+
+\section{Subspace-Projected Schr\"odinger--van Trees Bound}
+\label{sec:subspace-vt}
+
+Let $\{P_\theta : \theta \in \Omega\}$ be a statistical experiment on an open set $\Omega \subseteq \R^d$ with densities $p_\theta(y)$ relative to a dominating measure $\mu$, satisfying standard $L^2$-differentiability (Fisher regularity) with Fisher information matrix $I(\theta) \in \R^{d \times d}$. Throughout, we use the convention $k^2 / 0 := +\infty$.
+
+\begin{theorem}[Subspace-Projected Schr\"odinger--van Trees Lower Bound]
+\label{thm:subspace-vt}
+Let $S \subseteq \R^d$ be a $k$-dimensional linear subspace with orthonormal basis $U \in \R^{d \times k}$ ($U^T U = I_k$) and orthogonal projection $P_S = U U^T$. Fix $\theta_{S^\perp}^* \in S^\perp$ such that the open slice $\Omega_S := \{u \in \R^k : U u + \theta_{S^\perp}^* \in \Omega\}$ is nonempty, and let $I_S(u) := U^T I(U u + \theta_{S^\perp}^*) U \in \R^{k \times k}$ satisfy $\tr I_S \in L^1_{\mathrm{loc}}(\Omega_S)$. Define the self-adjoint Dirichlet Schr\"odinger operator on $L^2(\Omega_S)$ via its closed quadratic form on $H_0^1(\Omega_S)$:
+\begin{equation}
+\label{eq:HS}
+  H_S \;:=\; -4\Delta_u + \tr I_S(u), \qquad E_0(H_S) := \inf_{\substack{\phi \in H_0^1(\Omega_S) \\ \|\phi\|_{L^2(\Omega_S)} = 1}} \int_{\Omega_S} \Bigl(4\|\grad_u \phi(u)\|_2^2 + \tr I_S(u)\,\phi(u)^2\Bigr)\,du.
+\end{equation}
+Then for every estimator $T(Y)$ taking values in $\R^d$:
+\begin{equation}
+\label{eq:subspace-vt}
+  \inf_T \sup_{\theta \in \Omega} \E_\theta\bigl[\|P_S(T(Y) - \theta)\|_2^2\bigr] \;\ge\; \frac{k^2}{E_0(H_S)}.
+\end{equation}
+In particular, if $E_0(H_S) > 0$ is attained by a positive ground state $\phi_0 \in H_0^1(\Omega_S)$, then $\pi^*(u) = \phi_0(u)^2$ is the unique van~Trees-optimal prior on the slice $\Omega_S$ (maximizing the van~Trees lower bound).
+\end{theorem}
+\begin{proof}
+Restrict the supremum over $\theta \in \Omega$ to the slice $\theta(u) = U u + \theta_{S^\perp}^*$, $u \in \Omega_S$. For any estimator $T(Y)$, set $\hat{u}(Y) := U^T T(Y) \in \R^k$; since $P_S(T(Y) - \theta(u)) = U(\hat{u}(Y) - u)$ and $U^T U = I_k$, $\|P_S(T(Y) - \theta(u))\|_2^2 = \|\hat{u}(Y) - u\|_2^2$. For any $\phi \in C_c^\infty(\Omega_S)$ with $\|\phi\|_{L^2} = 1$, $\pi(u) = \phi(u)^2$ vanishes near $\partial\Omega_S$ and has finite $\int \tr I_S \pi\,du$ since $\tr I_S \in L^1_{\mathrm{loc}}(\Omega_S)$. Applying the multivariate van~Trees inequality~\cite[Theorem~1]{gill1995applications} with $C(u) = I_k$ (following~\cite{tsang2020physics}) yields
+\[
+  \sup_{u \in \Omega_S} \E_{\theta(u)}\bigl[\|\hat{u}(Y) - u\|_2^2\bigr]
+  \;\ge\; \int_{\Omega_S} \E_{\theta(u)}\bigl[\|\hat{u}(Y) - u\|_2^2\bigr]\,\pi(u)\,du
+  \;\ge\; \frac{k^2}{\int_{\Omega_S} \tr I_S(u)\,\pi(u)\,du + \tr I(\pi)}.
+\]
+Since $\grad_u \pi = 2\phi\grad_u\phi$, $\tr I(\pi) = 4\int_{\Omega_S} \|\grad_u \phi\|_2^2\,du$, so the denominator equals $\mathcal{E}_{H_S}[\phi]$. Taking the supremum over the form core $C_c^\infty(\Omega_S)$ replaces the denominator by $E_0(H_S)$ (with $k^2/0 = +\infty$), proving~\eqref{eq:subspace-vt}.
+\end{proof}
+
+\begin{remark}[Curing Anisotropic Trace Collapse]
+When $d > 1$ mixes singular coordinates (e.g., $I_{11} = n \theta_1^4$) with regular coordinates ($I_{22} = n$), the naive full-space operator $-4\Delta + \tr I(\theta)$ obeys $\tr I(\theta) \ge n$ everywhere, so $E_0 \ge n$ and~\eqref{eq:vt-classic} collapses to a vacuous $O(n^{-1})$ floor instead of the true $\Theta(n^{-1/3})$ minimax risk. Projecting onto the singular subspace $S$ via Theorem~\ref{thm:subspace-vt} removes regular-coordinate contamination completely (Section~\ref{sec:boundaries}, Obstruction~2).
+\end{remark}
+
+\section{Finite-\texorpdfstring{$n$}{n} Singular Lower Bounds, Virial Equipartition, and Matching Rates}
+\label{sec:virial}
+
+Consider any identifiable $d$-dimensional isotropic $p$-th order singular model ($p > 0$) on $\Omega = \R^d$ whose Fisher trace satisfies $\tr I_n(\theta) = n c \|\theta\|_2^{2p}$ with $c > 0$. A canonical 1D identifiable family for every real $p > 0$ is the Gaussian shift-power model
+\begin{equation}
+\label{eq:ident-family}
+  Y_1, \dots, Y_n \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}\!\left(\frac{\theta\,|\theta|^p}{p+1},\; \sigma^2\right), \qquad \theta \in \R,
+\end{equation}
+for which $\mu(\theta) = \theta|\theta|^p/(p+1)$ is strictly increasing on $\R$, $\mu'(\theta) = |\theta|^p$, and $I_n(\theta) = (n / \sigma^2)|\theta|^{2p}$. Similarly, in $\R^d$, $Y_i \sim \mathcal{N}(\frac{1}{2}\|\theta\|\theta, \sigma^2 I_d)$ is globally identifiable with $\tr I_n(\theta) = \frac{d+3}{4\sigma^2} n \|\theta\|_2^2$ ($p = 1$).
+
+\begin{theorem}[Virial Equipartition and Finite-$n$ Singular van~Trees Lower Bound]
+\label{thm:virial-minimax}
+Let $\Omega = \R^d$ and $\tr I_n(\theta) = n c \|\theta\|_2^{2p}$ with $p > 0$, $c > 0$, and $n \ge 1$. Let $\mathcal{H}_{d, p} := -4\Delta_u + \|u\|_2^{2p}$ on $L^2(\R^d)$ with ground-state energy $E_0(\mathcal{H}_{d, p}) > 0$ and unique positive normalized ground state $\psi_{d, p}$. Then:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \textbf{Dilation Scaling:} Under $u = (n c)^{1/(2p+2)}\theta$, $H_{\mathrm{Fisher}} = (n c)^{1/(p+1)}\mathcal{H}_{d, p}$, so $E_0(H_{\mathrm{Fisher}}) = (n c)^{1/(p+1)} E_0(\mathcal{H}_{d, p})$ and the van~Trees-optimal prior is
+  \[
+    \pi_n^*(\theta) \;=\; (n c)^{\frac{d}{2p+2}}\,\psi_{d, p}\!\bigl((n c)^{\frac{1}{2p+2}}\theta\bigr)^2.
+  \]
+  \item \textbf{Dimension-Independent Virial Equipartition:} For every $n \ge 1$, $c > 0$, and $d \ge 1$, the van~Trees-optimal prior $\pi_n^*$ splits prior Fisher information and expected sample Fisher information in the exact ratio $p$:
+  \begin{equation}
+  \label{eq:virial}
+    \frac{\tr I(\pi_n^*)}{\E_{\pi_n^*}[\tr I_n(\theta)]} = p, \quad
+    \tr I(\pi_n^*) = \frac{p}{p+1} E_0(H_{\mathrm{Fisher}}), \quad
+    \E_{\pi_n^*}[\tr I_n(\theta)] = \frac{1}{p+1} E_0(H_{\mathrm{Fisher}}).
+  \end{equation}
+  \item \textbf{Non-Asymptotic Singular Lower Bound:} For every $n \ge 1$,
+  \begin{equation}
+  \label{eq:minimax-floor}
+    \inf_T \sup_{\theta \in \R^d} \E_\theta\bigl[\|T(Y) - \theta\|_2^2\bigr] \;\ge\; \frac{d^2}{E_0(\mathcal{H}_{d, p})}\,(n c)^{-\frac{1}{p+1}}.
+  \end{equation}
+  In particular, for $p = 1$, $\mathcal{H}_{d, 1}$ separates into $d$ harmonic oscillators with $E_0(\mathcal{H}_{d, 1}) = 2 d$ and Gaussian ground state $\psi_{d, 1}(u) \propto e^{-\|u\|^2/4}$, yielding $R_{\mathrm{minimax}}(n) \ge \frac{d}{2}(n c)^{-1/2}$ for all $d, n \ge 1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Setting $u = \beta\theta$ with $\beta = (nc)^{1/(2p+2)}$ gives $\Delta_\theta = \beta^2 \Delta_u$ and $nc\|\theta\|^{2p} = \beta^2\|u\|^{2p}$, proving (1) and (3) via Theorem~\ref{thm:subspace-vt}. Part (2) is the classical quantum virial theorem~\cite{fock1930bemerkung}: under the $L^2$-preserving dilation $\phi_\lambda(u) := \lambda^{d/2}\psi_{d,p}(\lambda u)$, $T(\lambda) = \lambda^2 T(1)$ and $V(\lambda) = \lambda^{-2p} V(1)$, so stationarity at $\lambda = 1$ gives $2 T(1) - 2 p V(1) = 0$. For $p = 1$, substituting $\psi(u) = e^{-a \|u\|^2}$ into $(-4\Delta_u + \|u\|^2)\psi$ fixes $a^* = 1/4$ and $E_0(\mathcal{H}_{d, 1}) = 2d$.
+\end{proof}
+
+\begin{proposition}[Matching Plug-In Rate Upper Bound for Family~\eqref{eq:ident-family}]
+\label{prop:plugin-upper}
+In model~\eqref{eq:ident-family}, let $\hat{\theta}_n := \mu^{-1}(\bar{Y}_n) = \operatorname{sign}(\bar{Y}_n)\bigl((p+1)|\bar{Y}_n|\bigr)^{1/(p+1)}$. Then for every $n \ge 1$ and $\theta \in \R$,
+\[
+  \E_\theta\bigl[(\hat{\theta}_n - \theta)^2\bigr] \;\le\; 2^{\frac{2p}{p+1}}(p+1)^{\frac{2}{p+1}}\,\E\bigl[|Z|^{\frac{2}{p+1}}\bigr]\,\left(\frac{\sigma^2}{n}\right)^{\frac{1}{p+1}}, \qquad Z \sim \mathcal{N}(0, 1).
+\]
+Together with~\eqref{eq:minimax-floor}, this establishes the exact finite-$n$ minimax rate $\Theta((n/\sigma^2)^{-1/(p+1)})$.
+\end{proposition}
+\begin{proof}
+Set $q := 1/(p+1) \in (0, 1)$ and $h(z) := \operatorname{sign}(z)|z|^q$. For $z_1, z_2$ of the same sign, $|h(z_1) - h(z_2)| \le |z_1 - z_2|^q$; for opposite signs, concavity of $t \mapsto t^q$ gives $|z_1|^q + |z_2|^q \le 2^{1-q}(|z_1| + |z_2|)^q = 2^{p/(p+1)}|z_1 - z_2|^q$. Applying this to $z_1 = (p+1)\bar{Y}_n$ and $z_2 = (p+1)\mu(\theta)$ with $\bar{Y}_n - \mu(\theta) \sim \mathcal{N}(0, \sigma^2/n)$ yields the stated uniform MSE bound.
+\end{proof}
+
+\begin{remark}[3D--1D Odd-State Spectral Correspondence]
+In $d = 3$, with the $-4\Delta_3$ normalization of $\mathcal{H}_{3,p}$, the $s$-wave radial substitution $\psi(r) = r^{-1} w(r)$ ($w(0) = 0$) annihilates the centrifugal term $(d-1)(d-3)/r^2 \equiv 0$, mapping the 3D ground state of $\mathcal{H}_{3,p}$ identically onto the odd first-excited state of $\mathcal{H}_{1,p}$: $E_0(\mathcal{H}_{3,p}) = E_1^{\mathrm{odd}}(\mathcal{H}_{1,p})$ (e.g., $6$ at $p=1$ and $2^{4/3}\cdot 3.7996730 = 9.574576$ at $p=2$).
+\end{remark}
+
+\section{Finite-Box Boundary Pressure and Half-Line Dirichlet Shift}
+\label{sec:boundary-pressure}
+
+When parameter constraints or identifiability restrict $\Omega$ to a bounded interval $[-L, L]$ or half-line $(0, \infty)$, the Dirichlet condition $\phi|_{\partial\Omega} = 0$ alters both the virial ratio and the van~Trees lower-bound constant.
+
+\begin{theorem}[Finite-Box Boundary-Pressure Identity and Half-Line Odd Shift]
+\label{thm:boundary-pressure}
+Let $\phi_0$ be the normalized Dirichlet ground state of $H = -4\frac{d^2}{dx^2} + |x|^{2p}$ on $(-L, L)$ ($L > 0$, $p > 0$) with $T = 4\int_{-L}^L (\phi_0')^2\,dx$ and $V = \int_{-L}^L |x|^{2p}\phi_0^2\,dx$. Then:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \textbf{Finite-Box Virial Boundary-Pressure Identity:}
+  \begin{equation}
+  \label{eq:box-virial}
+    T - p V \;=\; 4 L\,\bigl(\phi_0'(L)\bigr)^2 \;>\; 0,
+  \end{equation}
+  strictly elevating $T / V > p$ (equivalently, via Hadamard/Hellmann--Feynman domain differentiation, $dE_0/dL = -8(\phi_0'(L))^2$ and $T - pV = -(L/2)\,dE_0/dL$).
+  \item \textbf{Half-Line Dirichlet Odd-State Shift:} On the identifiable half-line $\Omega = (0, \infty)$ with $\phi(0) = 0$, the ground state of $-4\frac{d^2}{dx^2} + x^{2p}$ is the odd first-excited state of $\mathcal{H}_{1,p}$ with eigenvalue $E_1^{\mathrm{odd}}(\mathcal{H}_{1,p}) > E_0(\mathcal{H}_{1,p})$ (preserving $T/V = p$ since $x (\phi_0'(x))^2|_{x=0} = 0$, while weakening the van~Trees lower-bound constant by $E_1^{\mathrm{odd}}/E_0$; at $p = 1$, $E_1^{\mathrm{odd}}(\mathcal{H}_{1,1}) = 6$ vs.\ $E_0(\mathcal{H}_{1,1}) = 2$, a $3\times$ shift).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Multiply $-4\phi_0'' + (|x|^{2p} - E_0)\phi_0 = 0$ by $x\phi_0'$ and integrate over $[-L, L]$. Using $\phi_0(\pm L) = 0$ and even symmetry ($\phi_0'(-L) = -\phi_0'(L)$):
+\[
+  \int_{-L}^L (-4\phi_0'') x \phi_0'\,dx = -2\bigl[x(\phi_0')^2\bigr]_{-L}^L + 2\int_{-L}^L (\phi_0')^2\,dx = -4 L (\phi_0'(L))^2 + \tfrac{1}{2}T.
+\]
+Integrating $(E_0 - |x|^{2p})\, x \cdot \frac{1}{2}(\phi_0^2)'$ by parts (boundary term vanishing since $\phi_0(\pm L) = 0$) yields
+\[
+  \int_{-L}^L (E_0 - |x|^{2p}) x\phi_0\phi_0'\,dx = -\tfrac{1}{2}\int_{-L}^L \bigl(E_0 - (2p+1)|x|^{2p}\bigr)\phi_0^2\,dx = -\tfrac{1}{2}(T - 2p V).
+\]
+Equating both sides gives $T - p V = 4 L(\phi_0'(L))^2$, strictly positive by Sturm--Liouville uniqueness ($\phi_0(L) = \phi_0'(L) = 0 \implies \phi_0 \equiv 0$). Part (2) follows by odd reflection of $H_0^1(0, \infty)$ onto $\R$.
+\end{proof}
+
+\section{Spectroscopic Constants, Deterministic Bayes Quadrature, and Boundary Obstructions}
+\label{sec:boundaries}
+
+All symbolic derivations and numerical spectroscopy receipts are reproduced by the standalone script \texttt{\small verify/verify\_\allowbreak schrodinger\_\allowbreak vantrees.py}. Table~\ref{tab:multip} reports exact-halving Richardson-extrapolated ($400$ vs.\ $800$ grid intervals) ground-state energies $E_0(\mathcal{H}_{1,p})$, half-line odd-state energies $E_1^{\mathrm{odd}}(\mathcal{H}_{1,p})$, and virial ratios across $p \in \{0.5, 1, 1.5, 2, 3, 4\}$. For $p = 0.5$, $E_0$ and $E_1^{\mathrm{odd}}$ match the Airy zeros $4^{1/3}|a'_1| = 1.6172330$ and $4^{1/3}|a_1| = 3.7115142$ to 7--8 digits; for $p = 1$, $E_0 = 2.000000$ and $E_1^{\mathrm{odd}} = 6.000000$; for $p = 2$, $E_0 = 2.6719450$ matches $2^{4/3}\cdot 1.06036209 = 2.6719450$ to 8 digits.
+
+\begin{table}[t]
+\centering
+\caption{Multi-$p$ 1D singular spectroscopy ($\mathcal{H}_{1,p} = -4\frac{d^2}{du^2} + |u|^{2p}$, exact-halving Richardson).}
+\label{tab:multip}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$p$ & Rate $n^{-1/(p+1)}$ & $E_0(\mathcal{H}_{1,p})$ & $E_1^{\mathrm{odd}}(\mathcal{H}_{1,p})$ & $E_1^{\mathrm{odd}}/E_0$ & Virial $T/V$ \\
+\midrule
+0.5 & $n^{-2/3}$ & 1.617233 & 3.711514 & 2.2950 & 0.500083 \\
+1.0 & $n^{-1/2}$ & 2.000000 & 6.000000 & 3.0000 & 1.000032 \\
+1.5 & $n^{-2/5}$ & 2.350117 & 7.927311 & 3.3732 & 1.500039 \\
+2.0 & $n^{-1/3}$ & 2.671945 & 9.574576 & 3.5834 & 2.000040 \\
+3.0 & $n^{-1/4}$ & 3.237990 & 12.271410 & 3.7898 & 3.000049 \\
+4.0 & $n^{-1/5}$ & 3.715992 & 14.417115 & 3.8797 & 4.000063 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Multidimensional radial spectroscopy ($d=1,2,3$) and finite-box boundary pressure verification~\eqref{eq:box-virial}.}
+\label{tab:radial-box}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrr|rrrrr@{}}
+\toprule
+\multicolumn{5}{c|}{Radial $\mathcal{H}_{d,p} = -4\Delta_d + r^{2p}$} & \multicolumn{5}{c}{Finite Box $[-L, L]$: $T - pV$ vs.\ $4L(\phi'(L))^2$} \\
+$d$ & $p$ & $E_0$ & $d^2/E_0$ & $T/V$ & $p$ & $L$ & $T/V$ & $T - pV$ & Rel.\ Err. \\
+\midrule
+1 & 1 & 2.0000 & 0.5000 & 1.0000 & 1 & 1.0 & 75.863 & 9.7398 & $1.04\times 10^{-5}$ \\
+2 & 1 & 4.0000 & 1.0000 & 1.0000 & 1 & 2.0 & 5.101 & 1.9977 & $6.91\times 10^{-6}$ \\
+3 & 1 & 6.0000 & 1.5000 & 1.0000 & 2 & 1.0 & 241.038 & 9.7878 & $1.03\times 10^{-5}$ \\
+1 & 2 & 2.6719 & 0.3743 & 2.0001 & 2 & 1.5 & 22.002 & 3.9916 & $2.63\times 10^{-6}$ \\
+2 & 2 & 5.9086 & 0.6770 & 2.0000 & & & & & \\
+3 & 2 & 9.5745 & 0.9400 & 2.0000 & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scale-Invariant Deterministic Bayes-Risk Quadrature.}
+For model~\eqref{eq:ident-family} with $\sigma = 1$ under the dilated van~Trees-optimal prior $\pi_n^*$, substituting $u = n^{1/(2p+2)}\theta$ yields $\sqrt{n}\bar{Y}_n \sim \mathcal{N}(u|u|^p/(p+1), 1)$, so the ratio of the exact posterior-mean Bayes MSE under $\pi_n^*$ to the van~Trees lower bound $E_0(H_{\mathrm{Fisher}})^{-1}$ is an exact $n$-independent constant for each $p$. Deterministic numerical quadrature gives ratios $1.2511$ ($p=1$), $1.3270$ ($p=2$), and $1.3332$ ($p=3$) (e.g., at $p=2, n=10^4$: exact Bayes MSE $0.02305$ vs.\ van~Trees floor $0.01737$). Because Bayes risk under $\pi_n^*$ is itself a lower bound on minimax risk, these constants quantify the tightness of the van~Trees relaxation relative to the Bayes risk of $\pi_n^*$ (not directly to the minimax risk).
+
+\paragraph{Five Verified Boundary Obstructions.}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \emph{Identifiability and Half-Line Shift:} $\mathcal{N}(\theta^2/2, \sigma^2)$ is unidentifiable on $\R$; restricting to $(0, \infty)$ forces $\phi(0) = 0$ and weakens the van~Trees lower-bound constant by $3\times$ at $p=1$ ($3.583\times$ at $p=2$).
+  \item \emph{Anisotropic Trace Collapse:} For $I_n = \mathrm{diag}(n\theta_1^4, n)$ at $n=1000$, naive trace van~Trees yields $\le 4/n = 0.004$, whereas 1D singular-subspace projection (Theorem~\ref{thm:subspace-vt}) recovers $0.03743$ ($9.36\times$ sharper, scaling as $n^{2/3}$ faster).
+  \item \emph{Bounded-Domain Virial Breakdown:} On $[-1, 1]$, $T/V = 75.86 \gg 1$ ($p=1$) and $241.04 \gg 2$ ($p=2$), quantified by~\eqref{eq:box-virial} to $10^{-5}$ relative accuracy (Table~\ref{tab:radial-box}).
+  \item \emph{Fisher-Regularity Violation:} $\mathrm{Uniform}[0, \theta]$ has parameter-dependent support; the MLE attains $\E[(T-\theta)^2]/\theta^2 = 2/((n+1)(n+2)) = 1.94\times 10^{-4}$ at $n=100$ (rate $O(n^{-2})$), bypassing van~Trees integration by parts.
+  \item \emph{Non-Confining Decaying Fisher Potential:} For $I(\theta) = (1 + \theta^2)^{-1}$ (e.g., $\mathcal{N}(\operatorname{asinh}\theta, 1)$), the essential spectrum reaches $0$, so $E_0(\R) = 0$ and Theorem~\ref{thm:subspace-vt} (with $1/0 = +\infty$) certifies infinite minimax risk on $\R$---the strongest possible conclusion, consistent with unbounded inverse sensitivity as $|\theta|\to\infty$. On bounded boxes $[-L, L]$, the finite-domain lower bound grows as $1/E_0(L)$ from $3.28$ ($L=10$, $E_0 = 0.305$) to $216$ ($L=100$, $E_0 = 0.0046$).
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Extending Tsang's Schr\"odinger--van~Trees formulation~\cite{tsang2020physics} via singular-subspace projection, virial dilation scaling, and Dirichlet boundary analysis gives turnkey finite-$n$ lower-bound constants for power-law singular statistical models alongside exact finite-box pressure and half-line spectral shifts.
+
+\paragraph{Code Availability.}
+All symbolic derivations, spectroscopy calculations, deterministic quadrature routines, and receipts are publicly archived at \url{https://github.com/jrobert1430-cyber/schrodinger-vantrees-polarity}.
+
+\section*{AI-Assistance and Reproducible Verification Disclosure}
+
+Portions of the symbolic exploration, numerical verification scripting, and manuscript preparation were assisted by custom locally trained reasoning models and an automated verification harness developed by the author, alongside general-purpose large language model assistants (Gemini and Claude). All proofs in this paper are self-contained and analytically checkable by hand, and every symbolic identity, spectroscopic constant, and deterministic quadrature comparison is independently reproduced by \texttt{\small verify/verify\_schrodinger\_vantrees.py}; none of these models or tools are required to verify any result in the paper.
+
+{\small
+\bibliographystyle{amsplain}
+\bibliography{references}
+}
+\end{document}

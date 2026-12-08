@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this verification suite or manuscript, please cite it as below."
+title: "Subspace-Projected Schrodinger-van Trees Lower Bounds for Singular Statistical Models: Virial Equipartition, Half-Line Shifts, and Finite-Box Boundary Pressure"
+type: software
+version: "1.1.0"
+date-released: "2026-12-07"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+repository-code: "https://github.com/jrobert1430-cyber/schrodinger-vantrees-polarity"
+authors:
+  - family-names: "Roberts"
+    given-names: "Josh"
+keywords:
+  - mathematical statistics
+  - van Trees inequality
+  - singular statistical models
+  - minimax lower bounds
+  - Schrodinger operators
+  - virial theorem
+abstract: >-
+  Analytic proofs and reproducible symbolic/numerical verification suite extending Tsang's
+  Schrodinger-operator formulation of the van Trees inequality to singular statistical models:
+  singular-subspace projection, finite-n lower-bound constants and matching plug-in rate upper
+  bounds for power-law singularities, dimension-independent virial equipartition I(pi*)/E[I_n] = p,
+  exact finite-box Dirichlet boundary pressure T - pV = 4L(phi'(L))^2, half-line odd-state shifts,
+  and deterministic quadrature Bayes-risk comparisons.

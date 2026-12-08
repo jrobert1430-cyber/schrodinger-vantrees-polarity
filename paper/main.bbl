@@ -1,0 +1,43 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{fock1930bemerkung}
+Vladimir Fock, \emph{Bemerkung zum {Virialsatz}}, Zeitschrift f\"ur Physik \textbf{63} (1930), no.~11--12, 855--858.
+
+\bibitem{frieden1998physics}
+B.~Roy Frieden, \emph{Physics from {Fisher} information: A unification}, Cambridge University Press, 1998.
+
+\bibitem{gill1995applications}
+Richard~D. Gill and Boris~Y. Levit, \emph{Applications of the {van Trees} inequality: A {Bayesian} {Cram\'er--Rao} bound}, Bernoulli \textbf{1} (1995), no.~1/2, 59--79.
+
+\bibitem{huber1974fisher}
+Peter~J. Huber, \emph{Fisher information and spline interpolation}, The Annals of Statistics \textbf{2} (1974), no.~5, 1029--1033.
+
+\bibitem{huber1981robust}
+\bysame, \emph{Robust statistics}, John Wiley \& Sons, 1981.
+
+\bibitem{reginatto1998derivation}
+Marcel Reginatto, \emph{Derivation of the equations of nonrelativistic quantum mechanics using the principle of minimum {Fisher} information}, Physical Review A \textbf{58} (1998), no.~3, 1775--1778.
+
+\bibitem{rotnitzky2000likelihood}
+Andrea Rotnitzky, David~R. Cox, Matteo Bottai, and James Robins, \emph{Likelihood-based inference with singular information matrix}, Bernoulli \textbf{6} (2000), no.~2, 243--284.
+
+\bibitem{stam1959some}
+Aart~J. Stam, \emph{Some inequalities satisfied by the quantities of information of {Fisher} and {Shannon}}, Information and Control \textbf{2} (1959), no.~2, 101--112.
+
+\bibitem{vantrees1968detection}
+Harry L.~Van Trees, \emph{Detection, estimation, and modulation theory, part~{I}}, John Wiley \& Sons, New York, 1968.
+
+\bibitem{tsang2020physics}
+Mankei Tsang, \emph{Physics-inspired forms of the {Bayesian} {Cram\'er--Rao} bound}, Physical Review A \textbf{102} (2020), no.~6, 062217.
+
+\bibitem{watanabe2009algebraic}
+Sumio Watanabe, \emph{Algebraic geometry and statistical learning theory}, Cambridge Monographs on Applied and Computational Mathematics, vol.~25, Cambridge University Press, 2009.
+
+\end{thebibliography}
