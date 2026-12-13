@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subspace-Projected Schrödinger–van Trees Lower Bounds for Singular Statistical Models</title>
+  <meta name="description" content="Non-asymptotic minimax lower bounds for singular statistical models via subspace projection, dimension-independent virial equipartition T/V = p, half-line Dirichlet shifts, and finite-box boundary pressure.">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #f87171;
+      --ok: #4ade80;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      line-height: 1.2;
+      margin: 0 0 14px;
+      color: #f8fafc;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 36px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #f8fafc;
+    }
+    p, li { color: var(--text); }
+    .lead {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 22px 0;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat .v { font-size: 1.45rem; font-weight: 700; margin-top: 4px; color: #f8fafc; }
+    .stat .v.bad { color: var(--danger); }
+    .stat .v.good { color: var(--ok); }
+    .stat .v.accent { color: var(--accent); }
+    .stat .v.violet { color: var(--violet); }
+    .stat .s { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    figure {
+      margin: 26px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    figure img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 10px; padding: 0 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 0.92rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: #172033; color: #cbd5e1; font-weight: 600; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:last-child td { border-bottom: none; }
+    .pill-bad { color: var(--danger); font-weight: 600; }
+    .pill-good { color: var(--ok); font-weight: 600; }
+    .pill-accent { color: var(--accent); font-weight: 600; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: #1e293b;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #e2e8f0;
+    }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+    }
+    pre code { background: none; padding: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 24px; }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+    .btn:hover { background: #263449; text-decoration: none; }
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Mathematical Statistics · Schrödinger–van Trees Polarity Dual</div>
+  <h1>Subspace-Projected Schrödinger–van Trees Lower Bounds for Singular Statistical Models</h1>
+  <p class="lead">Exact finite-sample minimax rates, dimension-independent virial equipartition, half-line Dirichlet shifts, and finite-box boundary pressure—proved analytically and verified by standalone SymPy &amp; quadrature suites.</p>
+
+  <div class="links">
+    <a class="btn" href="https://github.com/jrobert1430-cyber/schrodinger-vantrees-polarity">GitHub Repository</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/schrodinger-vantrees-polarity/blob/main/paper/main.pdf">Manuscript PDF (main.pdf)</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/schrodinger-vantrees-polarity/blob/main/paper/main.tex">LaTeX Source (main.tex)</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/schrodinger-vantrees-polarity/blob/main/verify/verify_schrodinger_vantrees.py">verify_schrodinger_vantrees.py</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/schrodinger-vantrees-polarity/blob/main/verify/verification_receipt.json">verification_receipt.json</a>
+  </div>
+
+  <div class="callout">
+    <strong>Plain-English Bottom Line:</strong> Standard Cramér–Rao / van Trees lower bounds collapse to a vacuous <code>O(n⁻¹)</code> floor whenever a single non-singular coordinate pollutes the Fisher trace, and break silently on bounded boxes or half-lines. By projecting onto a <code>k</code>-dimensional singular subspace <code>S</code> and optimizing the prior via the Dirichlet Schrödinger ground state <code>H_S = -4Δ_S + tr(Uᵀ I(θ) U)</code>, we obtain exact finite-<code>n</code> singular minimax constants, a universal virial split <code>T/V = p</code> independent of <code>(n, c, d)</code>, a <strong>9.36× sharper bound at n = 1000</strong> in anisotropic models, and exact boundary-shift penalties.
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k">Universal Virial Split</div>
+      <div class="v good">T / V = p</div>
+      <div class="s">Exact ∀ d ≥ 1, p &gt; 0 (num. err &lt; 8.3×10⁻⁵)</div>
+    </div>
+    <div class="stat">
+      <div class="k">Anisotropic Cure (n=1000)</div>
+      <div class="v accent">9.36× sharper</div>
+      <div class="s">0.03743 projected vs. ≤ 0.0040 naive trace</div>
+    </div>
+    <div class="stat">
+      <div class="k">Half-Line Odd Shift</div>
+      <div class="v violet">3.00× – 3.88×</div>
+      <div class="s">E₁ᵒᵈᵈ / E₀: 3× (p=1), 3.583× (p=2)</div>
+    </div>
+    <div class="stat">
+      <div class="k">Bayes / van Trees Ratio</div>
+      <div class="v good">1.251× – 1.333×</div>
+      <div class="s">n-invariant: 1.2511 (p=1), 1.3270 (p=2), 1.3332 (p=3)</div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="overview.svg" alt="Schrödinger–van Trees Polarity Dual quantitative overview">
+    <figcaption><strong>Left:</strong> Full-line ground energy <code>E₀(ℝ)</code> vs. half-line odd Dirichlet state <code>E₁ᵒᵈᵈ(0,∞)</code> across singular orders <code>p ∈ {0.5, 1, 1.5, 2, 3, 4}</code>. <strong>Top Right:</strong> Exact <code>n</code>-invariant Bayes-MSE-to-van-Trees tightness ratios and universal virial equipartition <code>T/V = p</code>. <strong>Bottom Right:</strong> Subspace projection (Theorem 2.1) curing anisotropic trace collapse at <code>n = 1000</code>.</figcaption>
+  </figure>
+
+  <h2>1. Core Theorems</h2>
+  <p>Building on Tsang's Schrödinger-operator formulation of the van Trees / Gill–Levit inequality (<em>Phys. Rev. A</em> 102, 062217, 2020) and classical quantum virial and Hadamard/Hellmann–Feynman scaling identities:</p>
+  <ul>
+    <li><strong>Theorem 2.1 (Subspace-Projected Schrödinger–van Trees Bound):</strong> For any Fisher-regular model on open <code>Ω ⊆ ℝᵈ</code> and <code>k</code>-dimensional singular subspace <code>S</code> with orthonormal basis <code>U</code> and <code>tr I_S ∈ L¹_loc(Ω_S)</code>,
+      <pre><code>inf_T sup_{θ ∈ Ω} E_θ[ ||P_S(T(Y) - θ)||₂² ]  ≥  k² / E₀(H_S),     H_S := -4 Δ_S + tr(Uᵀ I(θ) U)</code></pre>
+      eliminating regular-coordinate trace contamination in anisotropic models.
+    </li>
+    <li><strong>Theorem 3.1 &amp; Proposition 3.2 (Virial Equipartition &amp; Matching Plug-In Rate):</strong> For identifiable <code>d</code>-dimensional isotropic <code>p</code>-th order singular models with <code>tr I_n(θ) = n c ||θ||₂²ᵖ</code>, dilation scaling gives <code>tr I(π_n*) / E_{π_n*}[tr I_n(θ)] = p</code> (exact for all <code>n, c, d</code>) and finite-<code>n</code> minimax floor <code>d² (n c)^{-1/(p+1)} / E₀(-4 Δ_u + ||u||²ᵖ)</code> (with closed form <code>E₀ = 2d</code> at <code>p=1</code> and Airy zeros at <code>p=1/2</code>). The inverse-mean plug-in estimator <code>μ⁻¹(Ȳ_n)</code> on <code>N(θ|θ|ᵖ/(p+1), σ²)</code> matches the exact <code>Θ((n/σ²)^{-1/(p+1)})</code> rate.
+    </li>
+    <li><strong>Theorem 4.1 (Finite-Box Boundary Pressure &amp; Half-Line Shift):</strong> On <code>[-L, L]</code> with Dirichlet BCs <code>φ(±L)=0</code>, <code>T - pV = 4 L (φ₀'(L))² &gt; 0</code> (equivalently <code>-(L/2) dE₀/dL</code>). On <code>(0, ∞)</code>, <code>φ(0)=0</code> forces the odd first-excited state (<code>E₁ᵒᵈᵈ / E₀ = 3×</code> at <code>p=1</code>, <code>3.583×</code> at <code>p=2</code>). In <code>d=3</code>, the <code>s</code>-wave radial ground state maps identically to the 1D odd state: <code>E₀(H₃,ₚ) = E₁ᵒᵈᵈ(H₁,ₚ)</code>.
+    </li>
+  </ul>
+
+  <h2>2. Multi-p 1D Spectroscopy &amp; Scale-Invariant Quadrature</h2>
+  <table>
+    <thead>
+      <tr>
+        <th class="num">p</th>
+        <th>Rate</th>
+        <th class="num">E₀(H₁,ₚ)</th>
+        <th class="num">E₁ᵒᵈᵈ(H₁,ₚ)</th>
+        <th class="num">Penalty E₁ᵒᵈᵈ / E₀</th>
+        <th class="num">Virial T / V</th>
+        <th class="num">Bayes / VT Ratio</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num">0.5</td>
+        <td><code>n⁻²/³</code></td>
+        <td class="num">1.617233</td>
+        <td class="num">3.711514</td>
+        <td class="num">2.2950×</td>
+        <td class="num">0.500083</td>
+        <td class="num">—</td>
+      </tr>
+      <tr>
+        <td class="num">1.0</td>
+        <td><code>n⁻¹/²</code></td>
+        <td class="num">2.000000</td>
+        <td class="num">6.000000</td>
+        <td class="num">3.0000×</td>
+        <td class="num">1.000032</td>
+        <td class="num pill-good">1.2511×</td>
+      </tr>
+      <tr>
+        <td class="num">1.5</td>
+        <td><code>n⁻²/⁵</code></td>
+        <td class="num">2.350117</td>
+        <td class="num">7.927311</td>
+        <td class="num">3.3732×</td>
+        <td class="num">1.500039</td>
+        <td class="num">—</td>
+      </tr>
+      <tr>
+        <td class="num">2.0</td>
+        <td><code>n⁻¹/³</code></td>
+        <td class="num">2.671945</td>
+        <td class="num">9.574576</td>
+        <td class="num">3.5834×</td>
+        <td class="num">2.000040</td>
+        <td class="num pill-accent">1.3270×</td>
+      </tr>
+      <tr>
+        <td class="num">3.0</td>
+        <td><code>n⁻¹/⁴</code></td>
+        <td class="num">3.237990</td>
+        <td class="num">12.271410</td>
+        <td class="num">3.7898×</td>
+        <td class="num">3.000049</td>
+        <td class="num">1.3332×</td>
+      </tr>
+      <tr>
+        <td class="num">4.0</td>
+        <td><code>n⁻¹/⁵</code></td>
+        <td class="num">3.715992</td>
+        <td class="num">14.417115</td>
+        <td class="num">3.8797×</td>
+        <td class="num">4.000063</td>
+        <td class="num">—</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Radial Spectroscopy (d = 1, 2, 3) &amp; Finite-Box Boundary Pressure</h2>
+  <table>
+    <thead>
+      <tr>
+        <th class="num">d</th>
+        <th class="num">p</th>
+        <th class="num">Radial E₀</th>
+        <th class="num">Floor d² / E₀</th>
+        <th class="num">Radial T / V</th>
+        <th class="num">Box L</th>
+        <th class="num">Box T / V</th>
+        <th class="num">T − pV</th>
+        <th class="num">Rel. Err.</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num">1</td>
+        <td class="num">1</td>
+        <td class="num">2.0000</td>
+        <td class="num">0.5000</td>
+        <td class="num">1.0000</td>
+        <td class="num">1.0</td>
+        <td class="num">75.863</td>
+        <td class="num">9.7398</td>
+        <td class="num">1.04×10⁻⁵</td>
+      </tr>
+      <tr>
+        <td class="num">2</td>
+        <td class="num">1</td>
+        <td class="num">4.0000</td>
+        <td class="num">1.0000</td>
+        <td class="num">1.0000</td>
+        <td class="num">2.0</td>
+        <td class="num">5.101</td>
+        <td class="num">1.9977</td>
+        <td class="num">6.91×10⁻⁶</td>
+      </tr>
+      <tr>
+        <td class="num">3</td>
+        <td class="num">1</td>
+        <td class="num">6.0000</td>
+        <td class="num">1.5000</td>
+        <td class="num">1.0000</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+      </tr>
+      <tr>
+        <td class="num">1</td>
+        <td class="num">2</td>
+        <td class="num">2.6719</td>
+        <td class="num">0.3743</td>
+        <td class="num">2.0001</td>
+        <td class="num">1.0</td>
+        <td class="num">241.038</td>
+        <td class="num">9.7878</td>
+        <td class="num">1.03×10⁻⁵</td>
+      </tr>
+      <tr>
+        <td class="num">2</td>
+        <td class="num">2</td>
+        <td class="num">5.9086</td>
+        <td class="num">0.6770</td>
+        <td class="num">2.0000</td>
+        <td class="num">1.5</td>
+        <td class="num">22.002</td>
+        <td class="num">3.9916</td>
+        <td class="num">2.63×10⁻⁶</td>
+      </tr>
+      <tr>
+        <td class="num">3</td>
+        <td class="num">2</td>
+        <td class="num">9.5745</td>
+        <td class="num">0.9400</td>
+        <td class="num">2.0000</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Five Verified Boundary Obstructions</h2>
+  <ul>
+    <li><strong>CX1 — Identifiability &amp; Half-Line Shift:</strong> <code>N(θ²/2, σ²)</code> is unidentifiable on <code>ℝ</code>; restricting to <code>(0, ∞)</code> enforces <code>φ(0)=0</code> and weakens the van Trees lower-bound constant by <code>3.000×</code> at <code>p=1</code> (<code>3.583×</code> at <code>p=2</code>).</li>
+    <li><strong>CX2 — Anisotropic Trace Collapse:</strong> For <code>I_n = diag(n θ₁⁴, n)</code> at <code>n = 1000</code>, naive trace van Trees collapses to <code>≤ 4/n = 0.0040</code>, whereas 1D projection (Theorem 2.1) recovers <code>0.03743</code> (<span class="pill-good">9.36× sharper</span>, scaling <code>n²/³</code> faster).</li>
+    <li><strong>CX3 — Bounded-Domain Virial Breakdown:</strong> On <code>[-1, 1]</code>, <code>T/V = 75.863 ≫ 1</code> (<code>p=1</code>) and <code>241.038 ≫ 2</code> (<code>p=2</code>), matching <code>4 L (φ₀'(L))²</code> to <code>≤ 1.04×10⁻⁵</code> relative error.</li>
+    <li><strong>CX4 — Fisher-Regularity Violation:</strong> <code>Uniform[0, θ]</code> has parameter-dependent support; the MLE attains <code>E[(T-θ)²]/θ² = 2/((n+1)(n+2)) = 1.941×10⁻⁴</code> at <code>n = 100</code> (rate <code>O(n⁻²)</code>), bypassing van Trees integration by parts.</li>
+    <li><strong>CX5 — Non-Confining Decaying Fisher Potential:</strong> For <code>I(θ) = (1 + θ²)⁻¹</code>, the essential spectrum reaches <code>0</code>, so <code>E₀(ℝ) = 0</code> certifies infinite minimax risk on <code>ℝ</code>; on bounded boxes <code>[-L, L]</code>, <code>E₀(L)</code> decays from <code>0.3052</code> (<code>L=10</code>) to <code>0.004627</code> (<code>L=100</code>).</li>
+  </ul>
+
+  <h2>5. Assumptions, Verification &amp; How to Reproduce / Challenge</h2>
+  <ul>
+    <li><strong>Binding Assumptions:</strong> Standard <code>L²</code>-differentiability (Fisher regularity) on an open domain <code>Ω ⊆ ℝᵈ</code>, locally integrable slice trace <code>tr I_S ∈ L¹_loc(Ω_S)</code>, global identifiability when converting slice bounds to minimax estimator guarantees, and Dirichlet boundary vanishing <code>φ|_{∂Ω} = 0</code>.</li>
+    <li><strong>What Would Falsify This:</strong> Any Fisher-regular identifiable model violating Theorem 2.1's projected eigenvalue bound <code>k² / E₀(H_S)</code>, any discrepancy in the SymPy closed forms (<code>E₀ = 2d√α</code>, <code>T₀/V₀ = p</code>), or an independent spectral Chebyshev/shooting solver disagreeing with <code>verify/verification_receipt.json</code> beyond discretization tolerance.</li>
+  </ul>
+  <pre><code># Run full SymPy + finite-difference spectroscopy + quadrature suite (read-only):
+python3 verify/verify_schrodinger_vantrees.py --read-only
+
+# Or via uv without modifying system Python packages:
+uv run --with numpy --with sympy python3 verify/verify_schrodinger_vantrees.py --read-only</code></pre>
+
+  <footer>
+    Authored by Josh Roberts (Dec 7, 2026) · Extending Tsang (2020), Gill &amp; Levit (1995), and Fock (1930). Dual-licensed under <code>Apache-2.0</code> (code) and <code>CC-BY-4.0</code> (manuscript prose).
+  </footer>
+</main>
+</body>
+</html>
